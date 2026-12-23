@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS2 Case Opener</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🎯 CS2 CASE OPENER</div>
+    <div class="balance">Баланс: <span id="balance">1000</span> 💰</div>
+  </header>
+  <main>
+    <section class="cases">
+      <h2>Кейсы</h2>
+      <div class="case-list" id="caseList"></div>
+    </section>
+    <section class="opener" id="opener" style="display:none;">
+      <h2 id="caseTitle"></h2>
+      <div class="spinner">
+        <div class="track" id="track"></div>
+        <div class="marker"></div>
+      </div>
+      <button id="openBtn">Открыть (бесплатно для демо)</button>
+      <div id="result"></div>
+    </section>
+    <section class="inventory">
+      <h2>Инвентарь</h2>
+      <div id="inventory"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
