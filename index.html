@@ -13,7 +13,9 @@
     <nav>
       <button class="nav-btn active" data-tab="cases">Кейсы</button>
       <button class="nav-btn" data-tab="upgrader">Апгрейдер</button>
+      <button class="nav-btn" data-tab="contracts">Контракты</button>
       <button class="nav-btn" data-tab="inventory">Инвентарь</button>
+      <button class="nav-btn" data-tab="history">История</button>
     </nav>
     <div class="header-right">
       <div class="balance">Баланс: <span id="balance">5000</span> 💰</div>
@@ -30,13 +32,11 @@
           <h2 id="caseTitle"></h2>
           <button class="btn-close" onclick="closeOpener()">✕</button>
         </div>
-        <div class="spinner-container">
-          <div class="spinner">
-            <div class="track" id="track"></div>
-            <div class="marker"></div>
-            <div class="fade-left"></div>
-            <div class="fade-right"></div>
-          </div>
+        <div class="spinner">
+          <div class="track" id="track"></div>
+          <div class="marker"></div>
+          <div class="fade-left"></div>
+          <div class="fade-right"></div>
         </div>
         <div class="controls">
           <button id="openBtn" class="btn-open">Открыть кейс</button>
@@ -51,7 +51,7 @@
       <div class="upgrader">
         <div class="upgrade-side">
           <h3>Твой предмет</h3>
-          <div id="upgradeInput" class="upgrade-slot">Выбери предмет из инвентаря</div>
+          <div id="upgradeInput" class="upgrade-slot">Выбери из инвентаря</div>
         </div>
         <div class="upgrade-arrow">→</div>
         <div class="upgrade-side">
@@ -60,15 +60,29 @@
         </div>
       </div>
       <div class="upgrade-controls">
-        <div class="chance-display">Шанс: <span id="upgradeChance">0%</span></div>
+        <label>Шанс: <input type="range" id="chanceSlider" min="5" max="90" value="25" step="1"> <span id="chanceValue">25%</span></label>
+        <div class="chance-display">Реальный шанс: <span id="upgradeChance">0%</span></div>
         <button id="upgradeBtn" class="btn-open" disabled>Апгрейд</button>
       </div>
       <div id="upgradeResult"></div>
     </section>
 
+    <section id="tab-contracts" class="tab">
+      <h2>Контракты</h2>
+      <p>Выбери 10 предметов для контракта (получишь случайный предмет выше редкостью)</p>
+      <div id="contractSelected" class="contract-selected"></div>
+      <button id="contractBtn" class="btn-open" disabled>Сделать контракт (0/10)</button>
+      <div id="contractResult"></div>
+    </section>
+
     <section id="tab-inventory" class="tab">
-      <h2>Инвентарь <span id="invCount"></span></h2>
+      <h2>Инвентарь <span id="invCount"></span> <button class="btn-small" onclick="sellAll()">Продать всё</button></h2>
       <div id="inventory"></div>
+    </section>
+
+    <section id="tab-history" class="tab">
+      <h2>История открытий</h2>
+      <div id="history"></div>
     </section>
   </main>
 
