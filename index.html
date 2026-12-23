@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CS2 Case Opener</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
   <header>
     <div class="logo">🎯 CS2 CASE OPENER</div>
+    <nav>
+      <button class="nav-btn active" data-tab="cases">Кейсы</button>
+      <button class="nav-btn" data-tab="upgrader">Апгрейдер</button>
+      <button class="nav-btn" data-tab="inventory">Инвентарь</button>
+    </nav>
     <div class="header-right">
       <div class="balance">Баланс: <span id="balance">5000</span> 💰</div>
       <button class="btn-small" onclick="resetAll()">Сброс</button>
@@ -18,32 +22,51 @@
   </header>
 
   <main>
-    <section class="cases-section">
+    <section id="tab-cases" class="tab active">
       <h2>Кейсы</h2>
       <div class="case-list" id="caseList"></div>
+      <div class="opener" id="opener" style="display:none;">
+        <div class="opener-header">
+          <h2 id="caseTitle"></h2>
+          <button class="btn-close" onclick="closeOpener()">✕</button>
+        </div>
+        <div class="spinner-container">
+          <div class="spinner">
+            <div class="track" id="track"></div>
+            <div class="marker"></div>
+            <div class="fade-left"></div>
+            <div class="fade-right"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="openBtn" class="btn-open">Открыть кейс</button>
+          <button id="fastBtn" class="btn-secondary">Быстро</button>
+        </div>
+        <div id="result"></div>
+      </div>
     </section>
 
-    <section class="opener" id="opener" style="display:none;">
-      <div class="opener-header">
-        <h2 id="caseTitle"></h2>
-        <button class="btn-close" onclick="closeOpener()">✕</button>
-      </div>
-      <div class="spinner-container">
-        <div class="spinner">
-          <div class="track" id="track"></div>
-          <div class="marker"></div>
-          <div class="fade-left"></div>
-          <div class="fade-right"></div>
+    <section id="tab-upgrader" class="tab">
+      <h2>Апгрейдер</h2>
+      <div class="upgrader">
+        <div class="upgrade-side">
+          <h3>Твой предмет</h3>
+          <div id="upgradeInput" class="upgrade-slot">Выбери предмет из инвентаря</div>
+        </div>
+        <div class="upgrade-arrow">→</div>
+        <div class="upgrade-side">
+          <h3>Цель</h3>
+          <div id="upgradeTarget" class="upgrade-slot">Выбери цель</div>
         </div>
       </div>
-      <div class="controls">
-        <button id="openBtn" class="btn-open">Открыть кейс</button>
-        <button id="fastBtn" class="btn-secondary">Быстро</button>
+      <div class="upgrade-controls">
+        <div class="chance-display">Шанс: <span id="upgradeChance">0%</span></div>
+        <button id="upgradeBtn" class="btn-open" disabled>Апгрейд</button>
       </div>
-      <div id="result"></div>
+      <div id="upgradeResult"></div>
     </section>
 
-    <section class="inventory-section">
+    <section id="tab-inventory" class="tab">
       <h2>Инвентарь <span id="invCount"></span></h2>
       <div id="inventory"></div>
     </section>
