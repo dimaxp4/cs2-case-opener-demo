@@ -5,31 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CS2 Case Opener</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
   <header>
     <div class="logo">🎯 CS2 CASE OPENER</div>
-    <div class="balance">Баланс: <span id="balance">1000</span> 💰</div>
+    <div class="header-right">
+      <div class="balance">Баланс: <span id="balance">5000</span> 💰</div>
+      <button class="btn-small" onclick="resetAll()">Сброс</button>
+    </div>
   </header>
+
   <main>
-    <section class="cases">
+    <section class="cases-section">
       <h2>Кейсы</h2>
       <div class="case-list" id="caseList"></div>
     </section>
+
     <section class="opener" id="opener" style="display:none;">
-      <h2 id="caseTitle"></h2>
-      <div class="spinner">
-        <div class="track" id="track"></div>
-        <div class="marker"></div>
+      <div class="opener-header">
+        <h2 id="caseTitle"></h2>
+        <button class="btn-close" onclick="closeOpener()">✕</button>
       </div>
-      <button id="openBtn">Открыть (бесплатно для демо)</button>
+      <div class="spinner-container">
+        <div class="spinner">
+          <div class="track" id="track"></div>
+          <div class="marker"></div>
+          <div class="fade-left"></div>
+          <div class="fade-right"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="openBtn" class="btn-open">Открыть кейс</button>
+        <button id="fastBtn" class="btn-secondary">Быстро</button>
+      </div>
       <div id="result"></div>
     </section>
-    <section class="inventory">
-      <h2>Инвентарь</h2>
+
+    <section class="inventory-section">
+      <h2>Инвентарь <span id="invCount"></span></h2>
       <div id="inventory"></div>
     </section>
   </main>
+
   <script src="script.js"></script>
 </body>
 </html>
